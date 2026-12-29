@@ -1,0 +1,169 @@
+/* Brotherhood app window. Navy, cyan and blue glass, on top of the portal's own styles. */
+:root{--tabs:80px;--top:0px;--safe:env(safe-area-inset-bottom,0px);--cy:#6fd6ff}
+*{box-sizing:border-box}
+html,body.mbap-body{margin:0;padding:0;background:#050716;color:#eef2ff;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body.mbap-body{min-height:100vh;min-height:100dvh;overscroll-behavior-y:none;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+[hidden]{display:none!important}
+#mbp.mbap{min-height:100vh;min-height:100dvh;overflow:clip}
+.is-member #mbp.mbap{padding:0 0 calc(var(--tabs) + var(--safe))!important}
+#mbp#mbp.mbap a,#mbp#mbp.mbap button,#mbp#mbp.mbap summary{touch-action:manipulation}
+
+/* Khmer letters stand taller than Latin ones. */
+#mbp#mbp.mbap :is(h1,h2,h3,.mb-btn,.mb-link,.mbs-link,.mbs-tile span,.mbx-sub a,.mbs-who strong,.mbs-who small,.mb-date span,.mb-pass dt,.mb-pass dd,.mb-lead){line-height:1.65}
+#mbp#mbp.mbap .mb-date{width:68px}
+#mbp#mbp.mbap .mb-btn{padding-top:.35rem;padding-bottom:.35rem}
+
+/* ---------- Tabs ---------- */
+#mbp#mbp .mbap-tabs{position:fixed;z-index:80;left:0;right:0;bottom:0;display:flex;height:calc(var(--tabs) + var(--safe));padding:0 max(4px,env(safe-area-inset-right)) var(--safe) max(4px,env(safe-area-inset-left));border-top:1px solid rgba(140,200,255,.34);background:linear-gradient(180deg,rgba(38,58,140,.72),rgba(8,12,38,.9));-webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);box-shadow:0 -14px 40px -16px #000,inset 0 1px 0 rgba(255,255,255,.2)}
+#mbp#mbp .mbap-brand{display:none}
+#mbp#mbp .mbap-tab{position:relative;flex:1 1 0;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:1px;padding:8px 2px 2px;color:#b9c9f5;font:500 12px/1.55 "MBP Text",system-ui,sans-serif;text-align:center;text-decoration:none}
+#mbp#mbp .mbap-tab svg{width:24px;height:24px;flex:none}
+#mbp#mbp .mbap-tab span{max-width:100%}
+#mbp#mbp .mbap-tab i{font-style:normal;white-space:nowrap}
+#mbp#mbp .mbap-tab[aria-current]{color:#fff;font-weight:700}
+#mbp#mbp .mbap-tab[aria-current] svg{color:var(--cy);filter:drop-shadow(0 0 7px rgba(111,214,255,.8))}
+#mbp#mbp .mbap-tab[aria-current]::before{content:"";position:absolute;top:-1px;left:22%;right:22%;height:3px;border-radius:0 0 4px 4px;background:var(--cy);box-shadow:0 0 14px var(--cy)}
+#mbp#mbp .mbap-tab:focus-visible{outline:3px solid #ffe6a3;outline-offset:-4px;border-radius:12px}
+@media(max-width:370px){#mbp#mbp .mbap-tab{font-size:11px}}
+
+/* ---------- The room fills the screen ---------- */
+#mbp#mbp.mbap .mbr{padding-top:0!important}
+#mbp#mbp.mbap>.mbr .mbr-stage{height:max(560px,calc(100svh - var(--tabs) - var(--safe)))!important}
+#mbp#mbp .mbr-bar .mbap-bookmark[aria-pressed=true]{background:rgba(111,214,255,.3);border-color:var(--cy)}
+#mbp#mbp .mbap-bookmark[aria-pressed=true] path{fill:var(--cy);stroke:var(--cy)}
+@media(max-width:760px){
+#mbp#mbp.mbap .mbr-bar{gap:.45em;padding:.5em}
+#mbp#mbp.mbap .mbr-head{max-width:62vw}
+}
+#mbp#mbp .mbap-front{max-width:760px;margin:0 auto;padding:0 16px 28px}
+#mbp#mbp .mbap-toast{position:fixed;z-index:85;left:50%;top:calc(var(--top) + 12px + env(safe-area-inset-top));translate:-50% 0;width:min(520px,calc(100vw - 24px))}
+#mbp#mbp .mbap-toast .mb-msg{margin:0;background:#16225f}
+
+/* ---------- Workspace as a screen of the app ---------- */
+.is-member #mbp#mbp .mbx-drawer.is-wide{top:var(--top);bottom:calc(var(--tabs) + var(--safe));height:auto;box-shadow:none}
+#mbp#mbp.mbap .has-side{min-height:100%}
+#mbp#mbp.mbap .mbx-drawer.is-wide .mbx-in{min-height:100%}
+.is-member #mbp#mbp .mbx-drawer.is-wide:not(.is-still)::before{display:none}
+.is-member #mbp#mbp .mbx-drawer.is-wide:not(.is-closing){animation:mbap-in .26s ease-out}
+.is-member #mbp#mbp .mbx-drawer.is-wide.is-closing{animation:mbap-in .3s ease-in reverse both}
+@keyframes mbap-in{from{opacity:0;transform:translateY(14px)}}
+#mbp#mbp.mbap .mbx-body>*{animation-duration:.3s;animation-delay:0s}
+@media(max-width:900px){
+#mbp#mbp.mbap .mbs{height:calc(100dvh - var(--tabs) - var(--safe) - 20px)}
+#mbp#mbp.mbap .mbx-main{padding-left:14px;padding-right:14px;padding-bottom:28px}
+#mbp#mbp.mbap .mbx-sub{flex-wrap:nowrap;overflow-x:auto;margin-left:-14px;margin-right:-14px;padding:0 14px 4px;scrollbar-width:none}
+#mbp#mbp.mbap .mbx-sub a{flex:none;min-height:44px;display:flex;align-items:center}
+}
+#mbp#mbp#mbp.mbap .mbr.is-inside .mbr-stage{height:max(540px,calc(100svh - var(--tabs) - var(--top) - var(--safe) - 110px))}
+
+/* ---------- Bible & Wisdom, My Group, App ---------- */
+#mbp#mbp .mbap-kicker{margin:0 0 .6rem;color:var(--cy);font-size:.95rem;font-weight:600}
+#mbp#mbp .mbap-gap{margin:0 0 1rem}
+#mbp#mbp details .mbap-gap{margin-top:.8rem}
+#mbp#mbp .mbap-today{padding:1.25rem 1.3rem;border-color:rgba(111,214,255,.5);border-radius:20px;background:linear-gradient(150deg,rgba(64,112,255,.36),rgba(14,20,64,.75) 60%);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+#mbp#mbp .mbap-today+section,#mbp#mbp .mbap-group+section{margin-top:2rem}
+#mbp#mbp .mbap-verse h4{margin:0 0 .5rem;color:#ffe6a3;font:600 1rem/1.5 var(--display)}
+#mbp#mbp .mbap-verse blockquote{margin:0;padding:0;border:0;background:none;color:#fff;font:400 1.14rem/1.65 Georgia,"MBP Text",serif;quotes:none}
+#mbp#mbp .mbap-verse blockquote::before{content:none}
+#mbp#mbp .mbap-verse cite{display:block;margin:.5rem 0 .8rem;color:#ffe6a3;font-style:normal;font-size:.93rem}
+#mbp#mbp .mbap-verse p{margin:0 0 .5rem;color:#d5e0ff}
+#mbp#mbp .mbap-chapter{margin:1.5rem 0 .6rem;color:#ffe6a3}
+#mbp#mbp details.mbap-read{margin:0 0 .6rem;padding:0;border-radius:14px}
+#mbp#mbp .mbap-read summary{display:flex;align-items:center;justify-content:space-between;gap:.6rem;min-height:52px;padding:.6rem 1.1rem;color:#fff;font-size:1rem;font-weight:600;list-style:none;cursor:pointer}
+#mbp#mbp .mbap-read summary::-webkit-details-marker{display:none}
+#mbp#mbp .mbap-read summary::after{content:"";flex:none;width:9px;height:9px;margin-right:4px;border:solid var(--cy);border-width:0 2px 2px 0;rotate:45deg;transition:rotate .2s}
+#mbp#mbp .mbap-read[open] summary::after{rotate:225deg}
+#mbp#mbp .mbap-read>div{margin-left:1.1rem;margin-right:1.1rem}
+#mbp#mbp .mbap-read>.mb-actions{padding-bottom:1.1rem}
+#mbp#mbp .mbap-mark{gap:.45rem}
+#mbp#mbp .mbap-mark svg{width:18px;height:18px}
+#mbp#mbp .mbap-mark[aria-pressed=true]{border-color:var(--cy)}
+#mbp#mbp .mbap-mark[aria-pressed=true] path{fill:var(--cy);stroke:var(--cy)}
+#mbp#mbp .mbap-marks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:.6rem;list-style:none}
+#mbp#mbp .mbap-marks a{display:flex;align-items:center;gap:.7rem;min-height:50px;padding:.5rem 1rem;border:1px solid var(--line);border-radius:14px;background:var(--glass);color:#fff;text-decoration:none}
+#mbp#mbp .mbap-marks svg{flex:none;width:19px;height:19px;color:var(--cy);fill:var(--cy)}
+#mbp#mbp .mbap-group{border-radius:20px}
+#mbp#mbp .mbap-group h2{line-height:1.6;margin-bottom:.2rem}
+#mbp#mbp .mbap-group small{color:#c9d5f8;font-size:.8em;font-weight:500}
+#mbp#mbp .mbap-go{display:flex;align-items:center;gap:1rem;margin:0 0 1.4rem;color:#fff;text-decoration:none}
+#mbp#mbp .mbap-go svg{flex:none;width:28px;height:28px;color:var(--cy)}
+#mbp#mbp .mbap-go strong,#mbp#mbp .mbap-go small{display:block}
+#mbp#mbp .mbap-go small{color:#c9d5f8;font-size:.92rem}
+#mbp#mbp.mbap .mbx-body>section.mb-card+section.mb-card{margin-top:1rem}
+#mbp#mbp .mbap-prefs{margin:1rem 0 0;padding:0;border:0}
+#mbp#mbp .mbap-prefs legend{padding:0;margin:0 0 .3rem;color:#fff;font-weight:600}
+#mbp#mbp .mbap-prefs label{min-height:46px;color:#eef2ff;font-size:1rem}
+#mbp#mbp .mbap-say{margin-top:.6rem;min-height:1.6em;color:#ffe6a3}
+.is-standalone .mbap-only-web{display:none!important}
+
+/* ---------- Welcome ---------- */
+#mbp#mbp .mbap-hello{position:relative;isolation:isolate;display:flex;flex-direction:column;align-items:center;min-height:100vh;min-height:100svh;padding:calc(28px + env(safe-area-inset-top)) 22px 0;overflow:hidden;text-align:center}
+#mbp#mbp .mbap-hello-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;max-width:none;object-fit:cover}
+#mbp#mbp .mbap-hello::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(rgba(5,7,22,.55),rgba(5,7,22,.8) 45%,rgba(5,7,22,.35) 78%,#050716)}
+#mbp#mbp .mbap-hello-in{width:min(100%,460px)}
+#mbp#mbp .mbap-hello-logo{display:block;width:min(100%,340px);height:auto;margin:clamp(10px,6vh,60px) auto 0;filter:drop-shadow(0 0 22px rgba(90,150,255,.85))}
+#mbp#mbp .mbap-hello-text{margin:1.4rem auto 0;max-width:24rem;color:#dfe8ff;font-size:1.06rem}
+#mbp#mbp .mbap-hello-do{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:1.6rem 0 .4rem}
+#mbp#mbp .mbap-hello-do .mb-btn{min-height:54px;border-radius:16px}
+#mbp#mbp .mbap-hello-do .mb-btn-quiet{background:rgba(20,32,92,.72)}
+#mbp#mbp .mbap-hello-men{display:flex;justify-content:center;gap:6%;width:100%;margin-top:auto;padding-top:10px}
+#mbp#mbp .mbap-hello-men img{width:auto;height:min(36vh,330px);max-width:46%;object-fit:contain;object-position:50% 100%}
+#mbp#mbp .mbap-hello-men img+img{transform:scaleX(-1)}
+
+/* ---------- Notices ---------- */
+#mbp#mbp .mbap-note{position:fixed;z-index:90;left:50%;bottom:calc(12px + var(--safe));translate:-50% 0;display:flex;align-items:center;gap:12px;width:min(560px,calc(100vw - 24px));padding:10px 10px 10px 18px;border:1px solid rgba(140,200,255,.55);border-radius:18px;background:rgba(18,28,84,.96);color:#fff;font:500 15px/1.45 "MBP Text",system-ui,sans-serif;box-shadow:0 18px 50px -10px #000,0 0 30px -8px rgba(111,214,255,.6)}
+.is-member #mbp#mbp .mbap-note{bottom:auto;top:calc(var(--top) + 10px + env(safe-area-inset-top,0px))}
+#mbp#mbp .mbap-note.is-small{left:auto;right:12px;translate:none;margin-top:58px;width:auto;padding:0;border:0;border-radius:22px;background:none;box-shadow:none}
+#mbp#mbp .mbap-note.is-small span{display:none}
+#mbp#mbp .mbap-note.is-small button{border-color:#ffe6a3;border-radius:22px;background:rgba(18,28,84,.94);color:#ffe6a3}
+#mbp#mbp .mbap-note.is-offline{border-color:#ffe6a3}
+#mbp#mbp .mbap-note span{flex:1;min-width:0}
+#mbp#mbp .mbap-note button{flex:none;min-height:44px;padding:0 16px;border:1px solid rgba(190,212,255,.6);border-radius:12px;background:rgba(110,150,255,.26);color:#fff;font:inherit;font-weight:700;cursor:pointer}
+
+/* ---------- Installation invitation ---------- */
+.mbap-join{width:min(430px,calc(100vw - 24px));max-height:calc(100dvh - 24px);overflow:auto;margin:auto auto calc(14px + env(safe-area-inset-bottom));padding:28px 24px 22px;border:1px solid rgba(140,215,255,.65);border-radius:30px;background:radial-gradient(24rem 14rem at 50% 0,rgba(70,130,255,.55),transparent 75%),rgba(9,14,46,.97);color:#eef2ff;font:400 16px/1.6 "MBP Text",system-ui,sans-serif;text-align:center;box-shadow:0 30px 90px #000,0 0 70px -14px rgba(111,214,255,.8),inset 0 1px 0 rgba(255,255,255,.35)}
+.mbap-join[open]{animation:mbap-up .42s cubic-bezier(.16,1,.3,1)}
+@keyframes mbap-up{from{opacity:0;transform:translateY(60px)}}
+.mbap-join::backdrop{background:rgba(3,4,14,.7);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px)}
+.mbap-join>img{border-radius:22px;box-shadow:0 0 40px -4px rgba(111,214,255,.8)}
+.mbap-join h2{margin:14px 0 4px;color:#fff;font:700 clamp(20px,6vw,25px)/1.7 "MBP Text",system-ui,sans-serif}
+.mbap-join p{margin:0 auto;max-width:21rem;color:#d5e0ff}
+.mbap-join-do{display:grid;gap:6px;margin-top:20px}
+.mbap-join button{min-height:50px;border:0;border-radius:16px;background:none;color:#c9d9ff;font:600 16px/1.3 "MBP Text",system-ui,sans-serif;cursor:pointer}
+.mbap-join button.is-go{min-height:56px;background:linear-gradient(100deg,#6fd6ff,#86aaff);color:#060922;font-size:18px;font-weight:700}
+.mbap-join button:focus-visible{outline:3px solid #ffe6a3;outline-offset:2px}
+.mbap-join ol{margin:18px 0 0;padding:0;list-style:none;counter-reset:s;text-align:left}
+.mbap-join li{counter-increment:s;display:flex;gap:14px;align-items:center;padding:10px 0;border-top:1px solid rgba(150,180,255,.25)}
+.mbap-join li::before{content:counter(s);flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:50%;background:#2b55c9;color:#fff;font-weight:700}
+.mbap-join li svg{width:23px;height:23px;vertical-align:-5px;fill:none;stroke:var(--cy);stroke-width:1.800;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Computers and tablets: the tabs become a bar at the top ---------- */
+@media(min-width:901px){
+:root{--tabs:0px;--top:66px}
+.is-member #mbp.mbap{padding-top:66px!important}
+#mbp#mbp .mbap-tabs{top:0;bottom:auto;height:66px;padding:0 22px;gap:4px;justify-content:center;border-top:0;border-bottom:1px solid rgba(140,200,255,.34);box-shadow:0 14px 40px -16px #000}
+#mbp#mbp .mbap-brand{display:flex;align-items:center;gap:10px;margin-right:auto;color:#fff;font:700 18px/1 "MBP Text",system-ui,sans-serif;text-decoration:none}
+#mbp#mbp .mbap-brand img{width:auto;height:44px}
+#mbp#mbp .mbap-tab{flex:0 0 auto;flex-direction:row;justify-content:center;gap:9px;padding:0 16px;font-size:15px;white-space:nowrap}
+#mbp#mbp .mbap-tab:hover{color:#fff}
+#mbp#mbp .mbap-tab svg{width:21px;height:21px}
+#mbp#mbp .mbap-tab[aria-current]::before{top:auto;bottom:-1px;left:12px;right:12px;border-radius:4px 4px 0 0}
+#mbp#mbp.mbap>.mbr .mbr-stage{height:max(560px,calc(100svh - 66px))!important}
+#mbp#mbp.mbap .mbs{height:calc(100dvh - 66px - 32px)}
+.mbap-join{margin:auto}
+}
+#mbp#mbp.is-calm .mbap-tabs{-webkit-backdrop-filter:none;backdrop-filter:none;background:#111a4c}
+@media(prefers-reduced-motion:reduce){.mbap-join[open],.is-member #mbp#mbp .mbx-drawer.is-wide{animation:none!important;transition:none!important}}
+
+/* Every brother's name is shown, not only on hover (a phone has no hover). */
+#mbp#mbp.mbap .mbr-seats .mbr-seat[data-id] .mbr-name{opacity:1}
+#mbp#mbp.mbap .mbr-seats .is-off .mbr-name{color:#d3dcf7;background:rgba(8,12,40,.78);border-color:rgba(160,195,255,.32)}
+#mbp#mbp.mbap .mbr-seats .mbr-name{max-width:min(15em,17cqw)}
+@media(max-width:760px){
+#mbp#mbp.mbap .mbr-seats .mbr-name{max-width:23cqw;padding:.15em .6em;gap:.35em;font-size:11.5px}
+/* Four men sit close together: the outer two carry their names a little lower. */
+#mbp#mbp.mbap .mbr-seats .mbr-seat:nth-child(n+3) .mbr-name{top:12%}
+#mbp#mbp.mbap .mbr-seats .mbr-seat:nth-child(3) .mbr-name{left:62%}
+#mbp#mbp.mbap .mbr-seats .mbr-seat:nth-child(4) .mbr-name{left:38%}
+}

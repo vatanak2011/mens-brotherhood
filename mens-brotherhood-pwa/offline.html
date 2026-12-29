@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="km"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b24"><title>គ្មានអ៊ីនធឺណិត · New Life Men</title>
+<style>
+@font-face{font-family:"MBP Text";src:url({{FONT}}) format("woff2");font-weight:100 700;unicode-range:U+1780-17FF,U+200B-200D,U+25CC}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{background:#050716}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;padding:calc(14px + env(safe-area-inset-top)) 14px calc(14px + env(safe-area-inset-bottom));color:#eef2ff;font:16px/1.6 "MBP Text","Noto Sans Khmer","Khmer OS",system-ui,sans-serif;background:linear-gradient(rgba(5,7,22,.45),rgba(5,7,22,.86)),url("{{ROOM}}library.webp?v={{V}}") 50% 30%/cover fixed #050716}
+button{font:inherit;color:#fff;cursor:pointer}
+button:focus-visible{outline:3px solid #ffe6a3;outline-offset:2px}
+.glass{border:1px solid rgba(190,212,255,.36);border-radius:18px;background:rgba(20,30,88,.86);box-shadow:inset 0 1px 0 rgba(255,255,255,.22)}
+#top{display:flex;align-items:center;gap:12px;width:100%;max-width:620px;padding:10px 10px 10px 16px;border-color:#ffe6a3}
+#top p{flex:1;margin:0;font-size:15px;line-height:1.45}
+#top button{min-height:44px;padding:0 14px;border:1px solid rgba(190,212,255,.6);border-radius:12px;background:rgba(110,150,255,.26);font-weight:700}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;width:100%;max-width:620px;padding:14px 0}
+#book{position:relative;display:flex;flex-direction:column;width:min(100%,460px);height:min(62vh,600px);margin:0 auto;border:9px solid #5b3520;border-radius:12px;background:linear-gradient(90deg,rgba(70,40,10,.36),rgba(90,60,20,.1) 6%,transparent 18%),#f7efdd;color:#2a2233;box-shadow:0 0 0 2px rgba(240,200,120,.5),0 26px 50px -10px #000,0 0 60px rgba(110,180,255,.35)}
+#page{flex:1;min-height:0;overflow:auto;padding:22px 24px;font:18px/1.6 Georgia,"MBP Text","Noto Sans Khmer",serif}
+#page.pic{padding:0;background:#fff}
+#page img{display:block;width:100%;height:100%;object-fit:contain}
+#page h3{margin:30% 0 0;text-align:center;font-size:32px;line-height:1.35;color:#5b2f12}#page .second{text-align:center;font-size:22px;color:#7a4a22}
+#page h4{margin:0 0 14px;padding-bottom:8px;border-bottom:1px solid rgba(140,95,40,.4);text-align:center;color:#7a3f16;font-size:20px}
+#page blockquote{margin:0 0 8px;font-size:19px;color:#231b2e}#page cite{display:block;margin:0 0 16px;font-style:normal;font-size:15px;color:#7a5a34}#page p{margin:0 0 12px;color:#43364a}
+#bar{display:flex;align-items:center;gap:10px;width:min(100%,460px);margin:22px auto 0;padding:9px}
+#bar button{flex:none;display:grid;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgba(190,212,255,.45);border-radius:50%;background:rgba(90,130,255,.26)}
+#bar button:disabled{opacity:.35}
+#bar svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#bar [aria-pressed=true] path{fill:#6fd6ff;stroke:#6fd6ff}
+#where{flex:1;min-width:0;text-align:center;font-size:14px;line-height:1.4}#where strong{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:15px}
+#marks{display:flex;gap:8px;width:min(100%,460px);margin:12px auto 0;overflow-x:auto}
+#marks button{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid rgba(190,212,255,.45);background:rgba(20,30,88,.86);font-size:14px}
+#none{padding:28px 24px;text-align:center}#none h1{margin:0 0 8px;font-size:23px}#none p{margin:0}
+#men{display:flex;justify-content:center;gap:20px;margin-top:20px}#men img{height:190px;width:auto}#men img+img{transform:scaleX(-1)}
+</style></head><body>
+<div id="top" class="glass" role="status"><p><strong>គ្មានអ៊ីនធឺណិត។</strong> <span id="say">អ្នកអាចអានបន្តបាន។</span></p><button type="button" id="again">សាកម្តងទៀត</button></div>
+<main>
+<section id="reader" hidden aria-label="សៀវភៅ"><div id="book"><div id="page" tabindex="0"></div></div>
+<div id="bar" class="glass"><button type="button" id="prev" aria-label="ទំព័រមុន"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><div id="where" aria-live="polite"><strong id="title"></strong><span id="num"></span></div><button type="button" id="mark" aria-label="ចំណាំទំព័រនេះ" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M6.500 3.500h11v17L12 16l-5.500 4.500z"/></svg></button><button type="button" id="next" aria-label="ទំព័របន្ទាប់"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button></div>
+<div id="marks" aria-label="ចំណាំ"></div></section>
+<section id="none" class="glass" hidden><h1>មិនទាន់មានការអានរក្សាទុកទេ</h1><p>សូមបើកបន្ទប់អានម្តងដោយមានអ៊ីនធឺណិត។ បន្ទាប់មក អ្នកអាចអានបានគ្រប់ទីកន្លែង។</p><div id="men" aria-hidden="true"><img src="{{ROOM}}man0.webp?v={{V}}" alt=""><img src="{{ROOM}}man1.webp?v={{V}}" alt=""></div></section>
+</main>
+<script>
+(async function () {
+  var BASE = '{{BASE}}', $ = function (i) { return document.getElementById(i); };
+  function get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function now() { return Math.floor(Date.now() / 1000); }
+  var checking = false;
+  async function back() {
+    if (checking) return; checking = true;
+    $('say').textContent = 'កំពុងភ្ជាប់…';
+    try { var r = await fetch(BASE + 'api/ping', { cache: 'no-store' }); if (r.ok) { location.reload(); return; } } catch (e) {}
+    checking = false; $('say').textContent = 'នៅតែគ្មានអ៊ីនធឺណិត។ អ្នកអាចអានបន្តបាន។';
+  }
+  $('again').onclick = back;
+  addEventListener('online', back);
+  if (/[?&]mbp=(?!read|bible|home)/.test(location.search)) $('say').textContent = 'ផ្នែកនោះត្រូវការអ៊ីនធឺណិត។ អ្នកអាចអានជាបណ្តោះអាសន្ន។';
+
+  var cache = 'caches' in window ? await caches.open('mbap-read') : null, hit = cache && await cache.match(BASE + 'api/reading'), d = hit && await hit.json();
+  if (!d) { $('none').hidden = false; $('say').textContent = 'សូមភ្ជាប់អ៊ីនធឺណិតដើម្បីបន្ត។'; return; }
+  $('reader').hidden = false;
+  var pdf = d.open !== 'text' ? d.pdf : null, key = d.open, count = pdf ? pdf.count : d.text.pages.length, low = pdf ? 1 : 0;
+  var kept = get('mbap-place'), at = kept && kept.uid === d.uid && kept.book === key ? kept.page : (pdf ? pdf.page : d.text.page);
+  var marks = {}; d.marks.forEach(function (k) { marks[k] = 1; });
+  (get('mbap-ops') || []).forEach(function (o) { if (o.uid === d.uid) { if (o.on) marks[o.book + ':' + o.page] = 1; else delete marks[o.book + ':' + o.page]; } });
+  $('title').textContent = pdf ? pdf.title : d.text.title;
+  var shown = '';
+  async function show(n, moved) {
+    at = Math.max(low, Math.min(count, n));
+    var page = $('page'), here = at;
+    page.scrollTop = 0; page.classList.remove('pic');
+    if (shown) { URL.revokeObjectURL(shown); shown = ''; }
+    if (pdf) {
+      var res = await cache.match(BASE + '?mbp=bookpage&b=' + encodeURIComponent(pdf.id) + '&n=' + here);
+      if (here !== at) return;
+      page.textContent = '';
+      if (res) { shown = URL.createObjectURL(await res.blob()); var img = new Image(); img.alt = 'Page ' + here; img.src = shown; page.classList.add('pic'); page.appendChild(img); }
+      else { var p = document.createElement('p'); p.textContent = 'ទំព័រនេះមិនទាន់រក្សាទុកក្នុងឧបករណ៍នេះទេ។ សូមបើកវាម្តងដោយមានអ៊ីនធឺណិត។'; page.appendChild(p); }
+    } else if (!here) {
+      page.textContent = ''; var h = document.createElement('h3'), s = document.createElement('p'); h.textContent = d.text.title; s.className = 'second'; s.textContent = d.text.second; page.append(h, s);
+    } else page.innerHTML = d.text.pages[here - 1][1]; // Escaped by the site before it was saved.
+    $('num').textContent = here ? 'ទំព័រ ' + here + ' / ' + count : count + ' ទំព័រ';
+    $('prev').disabled = at <= low; $('next').disabled = at >= count;
+    $('mark').disabled = !here; paint();
+    if (moved) set('mbap-place', { uid: d.uid, book: key, page: here, t: now() });
+  }
+  function paint() {
+    $('mark').setAttribute('aria-pressed', !!marks[key + ':' + at]);
+    $('marks').textContent = '';
+    Object.keys(marks).filter(function (k) { return k.indexOf(key + ':') === 0; }).map(function (k) { return +k.split(':')[1]; }).sort(function (a, b) { return a - b; }).forEach(function (n) {
+      var b = document.createElement('button'), m = !pdf && /<cite>(.*?)(,[^,<]*)?<\/cite>/.exec((d.text.pages[n - 1] || ['', ''])[1]);
+      b.type = 'button'; b.textContent = m ? m[1] : 'ទំព័រ ' + n; b.onclick = function () { show(n, true); }; $('marks').appendChild(b);
+    });
+  }
+  $('prev').onclick = function () { show(at - 1, true); };
+  $('next').onclick = function () { show(at + 1, true); };
+  $('mark').onclick = function () {
+    var k = key + ':' + at, on = !marks[k], ops = (get('mbap-ops') || []).filter(function (o) { return !(o.uid === d.uid && o.book + ':' + o.page === k); });
+    ops.push({ uid: d.uid, book: key, page: at, on: on, t: now() }); set('mbap-ops', ops);
+    if (on) marks[k] = 1; else delete marks[k]; paint();
+  };
+  addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') $('next').click(); if (e.key === 'ArrowLeft') $('prev').click(); });
+  var x = null;
+  $('book').addEventListener('touchstart', function (e) { x = e.touches.length === 1 ? e.touches[0].clientX : null; }, { passive: true });
+  $('book').addEventListener('touchend', function (e) { if (x === null) return; var dx = e.changedTouches[0].clientX - x; x = null; if (Math.abs(dx) > 55) $(dx < 0 ? 'next' : 'prev').click(); });
+  show(at, false);
+})();
+</script></body></html>
