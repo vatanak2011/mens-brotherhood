@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Men's Brotherhood - Installable App (PWA)
  * Description: Makes the Men's Community installable on phones, tablets and computers at /brotherhood/. Uses the existing Men's Brotherhood pages, accounts and permissions, and changes none of its files.
- * Version: 1.3.0
+ * Version: 1.3.1
  * Update URI: https://github.com/vatanak2011/mens-brotherhood
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'MBAP_VERSION', '1.3.0' );
+define( 'MBAP_VERSION', '1.3.1' );
 define( 'MBAP_SLUG', 'brotherhood' );
 define( 'MBAP_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -177,6 +177,19 @@ function mbap_print( $items ) {
 }
 
 /* ---------- Invitation on the normal web page ---------- */
+
+/* The normal web page shows every brother's name too, not only when pointed at. */
+add_action( 'wp_head', 'mbap_names', 99 );
+function mbap_names() {
+	if ( ! mbap_ready() || ! is_page( MBP_Page::page_id() ) || null !== mbap_route() || ! mbap_member() ) { return; }
+	echo '<style id="mbap-names">#mbp#mbp .mbr-seats .mbr-seat[data-id] .mbr-name{opacity:1;max-width:min(15em,17cqw)}'
+		. '#mbp#mbp .mbr-seats .is-off .mbr-name{color:#d3dcf7;background:rgba(8,12,40,.78);border-color:rgba(160,195,255,.32)}'
+		. '@media(min-width:761px) and (max-width:1100px){#mbp#mbp .mbr-seats .mbr-seat[data-id] .mbr-name{max-width:12cqw;padding:.2em .6em;gap:.35em;font-size:12px}}'
+		. '@media(max-width:760px){#mbp#mbp .mbr-seats .mbr-seat[data-id] .mbr-name{max-width:23cqw;padding:.15em .6em;gap:.35em;font-size:11.5px}'
+		. '#mbp#mbp .mbr-seats .mbr-seat:nth-child(n+3) .mbr-name{top:12%}'
+		. '#mbp#mbp .mbr-seats .mbr-seat:nth-child(3) .mbr-name{left:62%}'
+		. '#mbp#mbp .mbr-seats .mbr-seat:nth-child(4) .mbr-name{left:38%}}</style>' . "\n";
+}
 
 add_action( 'wp_footer', 'mbap_invite' );
 function mbap_invite() {

@@ -167,3 +167,4 @@ img{max-width:100%}
 #mbp#mbp.mbap .mbr-seats .mbr-seat:nth-child(3) .mbr-name{left:62%}
 #mbp#mbp.mbap .mbr-seats .mbr-seat:nth-child(4) .mbr-name{left:38%}
 }
+@media(min-width:761px) and (max-width:1100px){#mbp#mbp.mbap .mbr-seats .mbr-name{max-width:12cqw;padding:.2em .6em;gap:.35em;font-size:12px}}

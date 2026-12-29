@@ -1,5 +1,8 @@
 # Changes
 
+## 1.3.1
+- Every brother's name is shown on the normal web page too
+
 ## 1.3.0
 - Updates now come through the Plugins page
 - Every brother's name is shown in the Reading Room
