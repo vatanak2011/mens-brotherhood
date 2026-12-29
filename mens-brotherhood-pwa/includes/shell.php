@@ -51,7 +51,7 @@ $calm = '1' === get_user_meta( $user, 'mbp_calm', true );
 <noscript><style>#mbap-boot{display:none}</style></noscript>
 <?php mbap_print( wp_styles() ); ?>
 <link rel="stylesheet" href="<?php echo esc_url( mbap_fresh( mbap_asset( 'app.css' ) ) ); ?>">
-<?php if ( $member ) : ?><link rel="stylesheet" href="<?php echo esc_url( mbap_fresh( mbap_asset( 'live.css' ) ) ); ?>"><?php endif; ?>
+<?php if ( $member ) : ?><link rel="stylesheet" href="<?php echo esc_url( mbap_fresh( mbap_asset( 'live.css' ) ) ); ?>"><link rel="stylesheet" href="<?php echo esc_url( mbap_fresh( mbap_asset( 'book.css' ) ) ); ?>"><?php endif; ?>
 </head><body class="mbap-body mbp-page<?php echo $member ? ' is-member' : ''; ?>">
 <?php if ( ! $asked && 'GET' === ( $_SERVER['REQUEST_METHOD'] ?? '' ) ) : ?><div id="mbap-boot" aria-hidden="true"><img src="<?php echo esc_url( mbap_asset( 'icons/logo.png' ) ); ?>" width="1005" height="303" alt=""></div><?php endif; ?>
 <?php ob_start( 'mbap_km' ); ?><div id="mbp" class="mbp-with-hero mbx mbap<?php echo $calm ? ' is-calm' : ''; ?>">

@@ -1,5 +1,8 @@
 # Changes
 
+## 1.3.2
+- The book in the Reading Room is larger
+
 ## 1.3.1
 - Every brother's name is shown on the normal web page too
 

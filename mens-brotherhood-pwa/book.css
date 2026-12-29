@@ -1,0 +1,21 @@
+/* A larger book in the reading room, a little higher. The full-size view keeps its own size. */
+#mbp#mbp .mbr:not(.is-big):not(.is-inside) .mbr-desk{top:25.5%;width:53%;height:60%}
+#mbp#mbp .mbr:not(.is-big):not(.is-inside) .mbr-book{width:min(100%,60cqh*1.42)}
+#mbp#mbp .mbr.is-pdf:not(.is-big):not(.is-inside) .mbr-book{width:min(100%,60cqh*2*var(--ar))}
+#mbp#mbp .mbr.is-pdf.is-one:not(.is-big):not(.is-inside) .mbr-book{width:min(100%,60cqh*var(--ar))}
+@media(max-width:760px){
+#mbp#mbp .mbr:not(.is-big):not(.is-inside) .mbr-desk{top:31.5%;width:93%;height:56%}
+#mbp#mbp .mbr:not(.is-big):not(.is-inside) .mbr-book{width:min(100%,56cqh*.76)}
+#mbp#mbp .mbr.is-pdf:not(.is-big):not(.is-inside) .mbr-book{width:min(100%,56cqh*var(--ar))}
+}
+@media(max-width:760px) and (max-height:720px){
+#mbp#mbp .mbr:not(.is-big):not(.is-inside) .mbr-desk{top:30%;height:54%}
+#mbp#mbp .mbr:not(.is-big):not(.is-inside) .mbr-book{width:min(100%,54cqh*.76)}
+#mbp#mbp .mbr.is-pdf:not(.is-big):not(.is-inside) .mbr-book{width:min(100%,54cqh*var(--ar))}
+}
+@media(min-width:761px){
+/* The two men beside the book carry their names a little further out. */
+#mbp#mbp .mbr-seats .mbr-seat:nth-child(1) .mbr-name{left:26%}
+#mbp#mbp .mbr-seats .mbr-seat:nth-child(2) .mbr-name{left:74%}
+}
+@media(min-width:761px) and (max-width:1100px){#mbp#mbp .mbr-seats .mbr-seat:is(:nth-child(1),:nth-child(2)) .mbr-name{top:12%}}
