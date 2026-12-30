@@ -1,5 +1,8 @@
 # Changes
 
+## 1.3.5
+- Administrators can delete a duplicate or unwanted account from the Brothers page
+
 ## 1.3.4
 - The live reading can be started from the Reading Room inside the dashboard
 - The logo is shown once, and the hide button sits inside the profile card

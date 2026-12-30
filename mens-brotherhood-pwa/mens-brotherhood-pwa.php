@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Men's Brotherhood - Installable App (PWA)
  * Description: Makes the Men's Community installable on phones, tablets and computers at /brotherhood/. Uses the existing Men's Brotherhood pages, accounts and permissions, and changes none of its files.
- * Version: 1.3.4
+ * Version: 1.3.5
  * Update URI: https://github.com/vatanak2011/mens-brotherhood
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'MBAP_VERSION', '1.3.4' );
+define( 'MBAP_VERSION', '1.3.5' );
 define( 'MBAP_SLUG', 'brotherhood' );
 define( 'MBAP_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -20,6 +20,7 @@ require_once MBAP_DIR . 'includes/push.php';
 require_once MBAP_DIR . 'includes/khmer.php';
 require_once MBAP_DIR . 'includes/live.php';
 require_once MBAP_DIR . 'includes/update.php';
+require_once MBAP_DIR . 'includes/delete.php';
 
 /* ---------- Addresses ---------- */
 

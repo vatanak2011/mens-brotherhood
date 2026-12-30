@@ -1,4 +1,4 @@
-Men's Brotherhood - Installable App (PWA) 1.3.4
+Men's Brotherhood - Installable App (PWA) 1.3.5
 
 App address: https://vbridgelanguage.org/brotherhood/
 Needs: the Men's Brotherhood plugin (made for 1.9.0). No file of that plugin is changed.
@@ -11,6 +11,7 @@ Files
  includes/push.php         notifications
  includes/khmer-words.php   every Khmer word of the portal: change a word there
  includes/live.php live.js live.css  live reading: the page follows the presenter, voice in Telegram
+ includes/delete.php       "Delete account" on the Brothers page, administrators only
  app.js app.css            tabs, installing, offline, updates
  sw-body.js                service worker, /brotherhood/ only
  offline.html              the book without internet

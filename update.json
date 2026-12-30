@@ -1,10 +1,7 @@
 {
-  "version": "1.3.4",
-  "sha256": "a6643ac1b7a38621bc93a915ccc81fe30efba7eb76b64601b176efe6deb35d91",
+  "version": "1.3.5",
+  "sha256": "b608f8bf1916be1bbdf13e47d1213253008a76b1c28371c1985c7bfa1466d704",
   "news": [
-    "The live reading can be started from the Reading Room inside the dashboard",
-    "The logo is shown once, and the hide button sits inside the profile card",
-    "Larger text on phones and computers",
-    "A golden hint shows how to hide the side menu"
+    "Administrators can delete a duplicate or unwanted account from the Brothers page"
   ]
 }

@@ -82,4 +82,5 @@ if ( $open || $member ) { echo mbap_workspace( $module, $view, $tpl, $mine ); } 
 <script src="<?php echo esc_url( mbap_fresh( mbap_asset( 'app.js' ) ) ); ?>"></script>
 <?php mbap_print( wp_scripts() ); ?>
 <?php if ( $member ) : ?><script src="<?php echo esc_url( mbap_fresh( mbap_asset( 'live.js' ) ) ); ?>"></script><?php endif; ?>
+<?php mbap_delete_script(); ?>
 </body></html>
