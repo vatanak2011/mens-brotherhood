@@ -168,3 +168,30 @@ img{max-width:100%}
 #mbp#mbp.mbap .mbr-seats .mbr-seat:nth-child(4) .mbr-name{left:38%}
 }
 @media(min-width:761px) and (max-width:1100px){#mbp#mbp.mbap .mbr-seats .mbr-name{max-width:12cqw;padding:.2em .6em;gap:.35em;font-size:12px}}
+
+/* ---------- Larger text, so Khmer is easy to read ---------- */
+html{font-size:112.5%}
+@media(min-width:901px){
+html{font-size:118.75%}
+#mbp#mbp.mbap .mbap-tab{font-size:clamp(15px,1.45vw,17px)}
+#mbp#mbp.mbap .mbs-link{min-height:42px;padding-top:.2rem;padding-bottom:.2rem}
+#mbp#mbp.mbap .mbr-count{font-size:15px}
+#mbp#mbp.mbap .mbr-count :is(strong,span),#mbp#mbp.mbap .mbr-bar p :is(strong,span){font-size:14px}
+#mbp#mbp.mbap .mbr-num{font-size:12.5px}
+/* The top bar already shows the logo, so the side menu does not repeat it. */
+#mbp#mbp.mbap .mbs-top img{display:none}
+#mbp#mbp.mbap .mbs-top{justify-content:flex-end}
+/* While the side menu is open, its hide button sits inside the profile card. */
+#mbp#mbp.mbap .mbx-shell:not(.is-rail) .mbs-top{position:absolute;z-index:2;top:calc(3.25rem - 22px);right:18px;padding:0}
+#mbp#mbp.mbap .mbx-shell:not(.is-rail) .mbs-me{padding-right:58px}
+}
+@media(min-width:1101px){#mbp#mbp.mbap .mbr-seats .mbr-name{font-size:14px;max-width:min(16em,21cqw)}}
+
+/* ---------- Golden hint under the hide button, until it is used once ---------- */
+#mbp#mbp .mbap-tip{display:none}
+@media(min-width:901px){
+#mbp#mbp.mbap .mbx-shell:not(.is-rail) .mbap-tip{position:absolute;z-index:5;top:calc(100% + 4px);right:0;display:block;margin:0;padding:5px 13px;border:1px solid #fff0b8;border-radius:14px;background:linear-gradient(180deg,#ffe9a0,#f3b93a);color:#2b1c00;font:700 14px/1.4 "MBP Text",system-ui,sans-serif;white-space:nowrap;cursor:pointer;box-shadow:0 8px 22px -6px rgba(0,0,0,.6),0 0 20px rgba(255,205,90,.55);animation:mbap-tip 1.8s ease-in-out infinite}
+#mbp#mbp.mbap .mbap-tip::before{content:"";position:absolute;top:-6px;right:16px;width:10px;height:10px;background:#ffe9a0;border:1px solid #fff0b8;border-right:0;border-bottom:0;transform:rotate(45deg)}
+}
+@keyframes mbap-tip{50%{transform:translateY(3px)}}
+@media(prefers-reduced-motion:reduce){#mbp#mbp.mbap .mbap-tip{animation:none!important}}

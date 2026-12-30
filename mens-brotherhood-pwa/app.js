@@ -19,6 +19,18 @@
   }
   function forget() { return window.caches ? caches.delete('mbap-read') : Promise.resolve(); }
 
+  /* ---------- Golden hint under the hide button, until it is used once ---------- */
+  (function () {
+    var top = box && box.querySelector('.mbs-top');
+    if (!top || !top.querySelector('.mbs-fold') || get('mbap-tip')) return;
+    var tip = el('<button type="button" class="mbap-tip">Hey, click to hide me</button>');
+    top.appendChild(tip);
+    top.addEventListener('click', function (e) {
+      if (!e.target.closest('.mbs-fold, .mbap-tip')) return;
+      set('mbap-tip', 1); tip.remove();
+    });
+  })();
+
   /* ---------- Opening screen ---------- */
   if (boot) {
     var hide = function () { boot.classList.add('is-done'); setTimeout(function () { boot.remove(); }, 350); };
@@ -151,6 +163,9 @@
     light(current());
     var open = box && box.open && !box.classList.contains('is-closing');
     root.querySelectorAll(':scope > .mbr, :scope > .mbap-front').forEach(function (n) { n.inert = !!(C.member && open); });
+    // The room can sit inside the portal's panel; there it must stay usable.
+    var wake = function () { var r = box && box.querySelector('.mbr'); if (r) r.inert = false; };
+    wake(); setTimeout(wake, 0);
     paint(); screens();
   }
   root.addEventListener('mbp:shown', settle);

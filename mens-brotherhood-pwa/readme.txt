@@ -1,4 +1,4 @@
-Men's Brotherhood - Installable App (PWA) 1.3.3
+Men's Brotherhood - Installable App (PWA) 1.3.4
 
 App address: https://vbridgelanguage.org/brotherhood/
 Needs: the Men's Brotherhood plugin (made for 1.9.0). No file of that plugin is changed.

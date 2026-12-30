@@ -1,5 +1,11 @@
 # Changes
 
+## 1.3.4
+- The live reading can be started from the Reading Room inside the dashboard
+- The logo is shown once, and the hide button sits inside the profile card
+- Larger text on phones and computers
+- A golden hint shows how to hide the side menu
+
 ## 1.3.3
 - The larger book no longer covers the faces of the two men beside it
 
