@@ -1,5 +1,8 @@
 # Changes
 
+## 1.3.3
+- The larger book no longer covers the faces of the two men beside it
+
 ## 1.3.2
 - The book in the Reading Room is larger
 

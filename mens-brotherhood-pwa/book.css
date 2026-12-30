@@ -14,8 +14,10 @@
 #mbp#mbp .mbr.is-pdf:not(.is-big):not(.is-inside) .mbr-book{width:min(100%,54cqh*var(--ar))}
 }
 @media(min-width:761px){
-/* The two men beside the book carry their names a little further out. */
-#mbp#mbp .mbr-seats .mbr-seat:nth-child(1) .mbr-name{left:26%}
-#mbp#mbp .mbr-seats .mbr-seat:nth-child(2) .mbr-name{left:74%}
+/* The two men beside the book sit a little further out, so that it does not cover their faces. */
+#mbp#mbp .mbr-seats .mbr-seat:nth-child(1){translate:-76% 5.5%}
+#mbp#mbp .mbr-seats .mbr-seat:nth-child(2){translate:-24% 5.5%}
+#mbp#mbp .mbr-seats .mbr-seat:nth-child(1) .mbr-name{left:42%}
+#mbp#mbp .mbr-seats .mbr-seat:nth-child(2) .mbr-name{left:58%}
 }
 @media(min-width:761px) and (max-width:1100px){#mbp#mbp .mbr-seats .mbr-seat:is(:nth-child(1),:nth-child(2)) .mbr-name{top:12%}}
