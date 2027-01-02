@@ -110,6 +110,8 @@
 .lv-form form{display:grid;gap:12px;margin-top:14px;text-align:left}
 .lv-form label{display:grid;gap:4px;font-weight:600}
 .lv-form input{width:100%;min-height:50px;padding:8px 14px;border:1px solid rgba(168,190,255,.5);border-radius:14px;background:#0a1030;color:#fff;font:400 16px/1.5 "MBP Text",system-ui,sans-serif}
+.lv-form .lv-tell{grid-template-columns:auto 1fr;align-items:center;gap:12px;min-height:46px}
+.lv-form .lv-tell input{width:24px;min-height:24px;height:24px;padding:0;accent-color:#6fd6ff}
 .lv-form input:focus{outline:3px solid rgba(111,214,255,.5)}
 .lv-form small{color:#c9d5f8;font-size:14px;line-height:1.7}
 .lv-form .lv-bad{max-width:none;color:#ffb4b4}

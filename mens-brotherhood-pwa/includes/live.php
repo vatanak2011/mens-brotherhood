@@ -137,6 +137,8 @@ function mbap_live_do( $me, $in ) {
 		} );
 		if ( ! $made ) { return $no; }
 		wp_schedule_single_event( time(), 'mbap_notify', array( 'live', $id, 0 ) );
+		if ( false !== ( $in['tg'] ?? true ) ) { wp_schedule_single_event( time(), 'mbap_tg_live', array( $id, 0 ) ); }
+		spawn_cron(); // Now, not at the next visit to the site.
 		return array( 'ok' => true ) + mbap_live_view( $me );
 	}
 

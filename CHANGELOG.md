@@ -1,5 +1,9 @@
 # Changes
 
+## 1.4.0
+- When a live reading starts, the Telegram bot tells the group and every brother who connected his Telegram
+- Every brother can connect his own Telegram under App and notifications
+
 ## 1.3.5
 - Administrators can delete a duplicate or unwanted account from the Brothers page
 

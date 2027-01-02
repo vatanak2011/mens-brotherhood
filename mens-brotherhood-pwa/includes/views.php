@@ -152,6 +152,7 @@ function mbap_view_app() {
 		echo '<label class="mb-check"><input type="checkbox" data-pref value="' . esc_attr( $key ) . '"' . checked( in_array( $key, $on, true ), true, false ) . '> <span>' . esc_html( $label ) . '</span></label>';
 	}
 	echo '</fieldset></section>';
+	mbap_tg_card();
 	echo '<section class="mb-card"><h2>អានដោយគ្មានអ៊ីនធឺណិត</h2><p>សៀវភៅ និងទំព័រដែលអ្នកបានបើក ត្រូវបានរក្សាទុកក្នុងឧបករណ៍នេះ។ ទំព័រដែលអ្នកអានដល់ និងចំណាំនឹងផ្ញើពេលមានអ៊ីនធឺណិតវិញ។ ប្រវត្តិរូប សំណូមពរអធិស្ឋាន និងការពិភាក្សាមិនត្រូវបានរក្សាទុកទេ។ ពេលចាកចេញ អ្វីៗទាំងនេះនឹងត្រូវលុប។</p><div class="mb-actions"><button type="button" class="mb-btn mb-btn-small mb-btn-quiet" data-forget>លុបការអានដែលបានរក្សាទុក</button></div><p class="mbap-say" role="status" data-forget-say></p></section>';
 	echo '<p class="mb-meta">កំណែ ' . esc_html( MBAP_VERSION ) . '</p>';
 }

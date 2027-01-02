@@ -39,14 +39,14 @@
   function form() {
     look().then(function (r) {
       if (r.live) return join();
-      var d = el('<dialog class="mbap-join lv-form" aria-labelledby="lv-h"><h2 id="lv-h">ចាប់ផ្តើមអានផ្ទាល់</h2><p>ទំព័ររបស់បងប្អូនទាំងអស់នឹងបើកតាមអ្នក។</p><form method="dialog"><label>ចំណងជើង<input type="text" name="t" maxlength="80" placeholder="ឧ. ការសិក្សាព្រះគម្ពីរថ្ងៃសៅរ៍"></label><label>តំណជជែកសំឡេង Telegram<input type="text" inputmode="url" name="v" maxlength="220" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://t.me/..."></label><small>ក្នុងក្រុម Telegram សូមចាប់ផ្តើម Voice Chat ជាមុនសិន ហើយកំណត់ឲ្យសមាជិកថ្មីបិទសំឡេង។</small><p class="lv-bad" role="alert" hidden></p><div class="mbap-join-do"><button type="submit" class="is-go">ចាប់ផ្តើម</button><button type="button">បោះបង់</button></div></form></dialog>');
+      var d = el('<dialog class="mbap-join lv-form" aria-labelledby="lv-h"><h2 id="lv-h">ចាប់ផ្តើមអានផ្ទាល់</h2><p>ទំព័ររបស់បងប្អូនទាំងអស់នឹងបើកតាមអ្នក។</p><form method="dialog"><label>ចំណងជើង<input type="text" name="t" maxlength="80" placeholder="ឧ. ការសិក្សាព្រះគម្ពីរថ្ងៃសៅរ៍"></label><label>តំណជជែកសំឡេង Telegram<input type="text" inputmode="url" name="v" maxlength="220" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="https://t.me/..."></label><small>ក្នុងក្រុម Telegram សូមចាប់ផ្តើម Voice Chat ជាមុនសិន ហើយកំណត់ឲ្យសមាជិកថ្មីបិទសំឡេង។</small><label class="lv-tell"><input type="checkbox" name="tg" checked><span>ជូនដំណឹងបងប្អូនតាម Telegram</span></label><p class="lv-bad" role="alert" hidden></p><div class="mbap-join-do"><button type="submit" class="is-go">ចាប់ផ្តើម</button><button type="button">បោះបង់</button></div></form></dialog>');
       var f = d.querySelector('form'), bad = d.querySelector('.lv-bad'), go = d.querySelector('.is-go');
       f.v.value = r.voice || '';
       d.querySelector('button:not(.is-go)').onclick = function () { d.close(); };
       d.addEventListener('close', function () { d.remove(); });
       f.onsubmit = function (e) {
         e.preventDefault(); go.disabled = true; bad.hidden = true;
-        call({ do: 'start', title: f.t.value, voice: f.v.value }).then(function (r) {
+        call({ do: 'start', title: f.t.value, voice: f.v.value, tg: f.tg.checked }).then(function (r) {
           if (r.ok) { d.close(); return open(r); }
           bad.textContent = r.why === 'link' ? 'សូមបញ្ចូលតំណ Telegram ដែលចាប់ផ្តើមដោយ https://t.me/' : 'មិនអាចចាប់ផ្តើមបានទេ។ សូមព្យាយាមម្តងទៀត។';
           bad.hidden = false; go.disabled = false;

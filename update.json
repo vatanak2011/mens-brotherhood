@@ -1,7 +1,8 @@
 {
-  "version": "1.3.5",
-  "sha256": "b608f8bf1916be1bbdf13e47d1213253008a76b1c28371c1985c7bfa1466d704",
+  "version": "1.4.0",
+  "sha256": "a0fa58f75ea8127e90d62d04c60fc02d2bb66a352d04160b9ac4d5685280584d",
   "news": [
-    "Administrators can delete a duplicate or unwanted account from the Brothers page"
+    "When a live reading starts, the Telegram bot tells the group and every brother who connected his Telegram",
+    "Every brother can connect his own Telegram under App and notifications"
   ]
 }

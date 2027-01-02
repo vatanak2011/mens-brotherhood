@@ -2,7 +2,7 @@
 /**
  * Plugin Name: Men's Brotherhood - Installable App (PWA)
  * Description: Makes the Men's Community installable on phones, tablets and computers at /brotherhood/. Uses the existing Men's Brotherhood pages, accounts and permissions, and changes none of its files.
- * Version: 1.3.5
+ * Version: 1.4.0
  * Update URI: https://github.com/vatanak2011/mens-brotherhood
  * Requires at least: 6.0
  * Requires PHP: 7.4
@@ -10,7 +10,7 @@
  */
 defined( 'ABSPATH' ) || exit;
 
-define( 'MBAP_VERSION', '1.3.5' );
+define( 'MBAP_VERSION', '1.4.0' );
 define( 'MBAP_SLUG', 'brotherhood' );
 define( 'MBAP_DIR', plugin_dir_path( __FILE__ ) );
 
@@ -19,6 +19,7 @@ require_once MBAP_DIR . 'includes/api.php';
 require_once MBAP_DIR . 'includes/push.php';
 require_once MBAP_DIR . 'includes/khmer.php';
 require_once MBAP_DIR . 'includes/live.php';
+require_once MBAP_DIR . 'includes/telegram.php';
 require_once MBAP_DIR . 'includes/update.php';
 require_once MBAP_DIR . 'includes/delete.php';
 
@@ -150,6 +151,7 @@ add_action( 'template_redirect', 'mbap_app', 2 ); // The portal handles its form
 function mbap_app() {
 	if ( '' !== mbap_route() || ! mbap_ready() || ! MBP_Page::is_page() ) { return; }
 	mbap_choose_group();
+	mbap_tg_post();
 	status_header( 200 );
 	nocache_headers();
 	header( 'Content-Type: text/html; charset=utf-8' );
@@ -208,5 +210,5 @@ b.querySelector('button').onclick=function(){b.remove();try{localStorage.setItem
 }
 
 register_deactivation_hook( __FILE__, function () {
-	foreach ( array( 'mbap_tick', 'mbap_notify' ) as $hook ) { wp_unschedule_hook( $hook ); }
+	foreach ( array( 'mbap_tick', 'mbap_notify', 'mbap_tg_live' ) as $hook ) { wp_unschedule_hook( $hook ); }
 } );
